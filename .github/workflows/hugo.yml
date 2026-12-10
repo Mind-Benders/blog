@@ -15,15 +15,21 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          submodules: recursive  # Fetch Hugo themes (true OR recursive)
+          submodules: recursive  # Fetch Hugo themes and content submodules
           fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
+
+      - name: Install Dart Sass
+        run: |
+          DART_SASS_VERSION=1.108.2
+          mkdir -p "${HOME}/.local"
+          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          tar -C "${HOME}/.local" -xf "${{ runner.temp }}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz"
+          echo "${HOME}/.local/dart-sass" >> "${GITHUB_PATH}"
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-
-          hugo-version: 'latest'
-
+          hugo-version: '0.171.0'
           extended: true
 
       - name: Build
